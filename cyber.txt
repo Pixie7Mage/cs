@@ -1,0 +1,541 @@
+JUICE SHOP
+
+1.Open Windows system.
+
+2.Open Command Prompt.
+
+3.Run Docker container:
+docker run -d -p 8090:3000 --name juiceshop bkimminich/juice-shop
+
+4.Open browser and go to:
+http://localhost:8090
+
+5.Open Command Prompt again.
+
+6.Run:
+ipconfig
+
+7.Note IPv4 address (example:192.168.x.x).
+
+8.Open Kali Linux.
+
+9.Open Terminal in Kali.
+
+10.Run network scan:
+nmap 192.168.x.x
+
+11.Run version scan:
+nmap -sV 192.168.x.x
+
+12.Check open ports (look for port 8090).
+
+13.Open browser (Kali or Windows).
+
+14.Go to:
+http://192.168.x.x:8090
+
+15.Click login.
+
+16.Enter:
+Email:admin@juice-sh.op
+Password:admin123
+
+17.Login to dashboard.
+
+18.Press F12 in browser.
+
+19.Go to Network tab.
+
+20.Reload page.
+
+21.Observe HTTP requests (no HTTPS).
+
+______________________________________________________________
+LOG FILE ANALYSIS FOR INCIDENT DETECTION 
+
+1.Open Kali Linux.
+
+2.Open Terminal.
+
+3.Go to log directory:
+cd /var/log
+
+4.List logs:
+ls
+
+5.Check login history:
+last
+
+6.View system logs:
+journalctl | less
+
+Press q to exit
+
+7.Check failed login attempts:
+journalctl | grep "Failed password"
+
+8.Check SSH activity:
+journalctl | grep ssh
+
+9.Check errors:
+journalctl | grep -i error
+
+10.Go to Apache logs:
+cd /var/log/apache2
+
+11.List files:
+ls
+
+12.Open access log:
+sudo less access.log
+
+13.Check suspicious requests:
+grep "404" /var/log/apache2/access.log
+
+14.Check package activity:
+less /var/log/dpkg.log
+
+15.Start real-time monitoring:
+sudo journalctl -f
+
+ctrl+c exit
+
+Sudo apt update 
+
+16.Install SSH server:
+sudo apt install openssh-server -y
+
+17.Start SSH service:
+sudo service ssh start
+
+18.Check IP address:
+ip a
+
+19.Generate failed login attempts:
+ssh fakeuser@localhost
+
+20.Enter wrong password multiple times (5–10 times).
+
+21.Check failed logins:
+journalctl | grep "Failed password"
+
+22.Extract IP address:
+journalctl | grep "Failed password" | awk '{print $11}'
+
+23.Count attempts per IP:
+journalctl | grep "Failed password" | awk '{print $11}' | sort | uniq -c | sort -nr
+
+If error->sudo apt update and then sudo apt install util-linux -y
+
+If no  journalctl | grep "Failed password" 
+
+24.Check failed login records:
+sudo lastb
+
+25.Check recent logs:
+journalctl --since "10 minutes ago"
+
+__________________________________________________________________________
+NETWORK FORENCIS USING WIRESHARK
+
+1.Open Kali Linux.
+
+2.Open Terminal.
+
+3.Run Wireshark:
+wireshark &
+
+4.Select network interface:
+eth0
+
+5.Start capturing packets.
+
+6.Apply TCP filter:
+tcp
+
+7.Apply UDP filter:
+udp
+
+8.Apply HTTP filter:
+http
+
+9.Apply IP filter:
+ip.addr == 192.168.x.x
+
+10.Apply source filter:
+ip.src == 192.168.x.x
+
+11.Right click any TCP packet.
+
+12.Click:
+Follow → TCP Stream
+
+13.Observe complete communication.
+
+14.Open Terminal (Kali).
+
+15.Run port scan:
+nmap -sS 192.168.x.x
+
+16.Go back to Wireshark.
+
+17.Apply scan detection filter:
+tcp.flags.syn == 1 && tcp.flags.ack == 0
+
+18.Go to:
+Statistics → Capture File Properties
+
+19.Go to:
+Statistics → Resolved Addresses
+
+20.Go to:
+Statistics → Protocol Hierarchy
+
+21.Go to:
+Statistics → Conversations
+
+22.Go to:
+Statistics → Packet Length
+
+23.Go to:
+Statistics → Endpoints
+
+24.Go to:
+Statistics → I/O Graphs
+_________________________________________________________________
+Conducting a Security Audit and Risk Assessment
+
+1.Open Windows system.
+
+2.Press Windows + R.
+
+3.Type:
+msinfo32
+Press Enter.
+
+4.Note OS version and system type.
+
+5.Open Settings.
+
+6.Go to Windows Update.
+
+7.Click Check for updates.
+
+8.Open search and type:
+Windows Defender Firewall
+
+9.Click Turn Windows Defender Firewall on or off.
+
+10.Open Windows Security.
+
+11.Go to Virus & Threat Protection.
+
+12.Check:
+Real-time protection ON
+Last scan recent
+
+13.Open Settings.
+
+14.Go to Accounts → Sign-in options.
+
+15.Check:
+Password/PIN enabled
+
+16.Open Settings.
+
+17.Go to Apps → Installed apps.
+
+18.Check for unknown software.
+
+19.Press Ctrl + Shift + Esc.
+
+20.Go to Startup tab.
+
+21.Disable unknown apps.
+
+22.Open Settings.
+
+23.Go to Network & Internet.
+
+24.Check WiFi connection.
+
+25.Check Network type (Public/Private).
+
+26.Open browser (Chrome/Edge).
+
+27.Go to Settings → Privacy & Security.
+
+28.Check Safe browsing ON.
+
+29.Remove unknown extensions.
+
+30.Open search and type:
+Backup settings
+
+31.Check OneDrive or backup status.
+
+______________________________________________________________
+
+EXPERIMENT: Forensic Disk Imaging and Analysis using Autopsy
+
+Step 1: Open Terminal
+Press Ctrl + Alt + T
+
+Step 2: Create sample evidence file
+echo "Cybersecurity Lab Evidence" > evidence.txt
+ls
+
+Step 3: Create disk file (50 MB)
+dd if=/dev/zero of=practice_disk.dd bs=1M count=50
+
+Step 4: Create filesystem
+mkfs.ext4 practice_disk.dd
+
+Step 5: Create mount directory
+sudo mkdir -p /mnt/testdisk
+
+Step 6: Mount disk
+sudo mount -o loop practice_disk.dd /mnt/testdisk
+
+Step 7: Add evidence files
+echo "Cyber Lab Evidence" | sudo tee /mnt/testdisk/evidence.txt
+sudo mkdir /mnt/testdisk/docs
+echo "secret data" | sudo tee /mnt/testdisk/docs/file1.txt
+
+Step 8: Unmount disk
+sudo umount /mnt/testdisk
+
+Step 9: Create forensic disk image
+sudo dc3dd if=practice_disk.dd of=disk_image.dd hash=md5 log=acquisition.log
+
+Step 10: Verify image and log
+ls -lh disk_image.dd
+cat acquisition.log
+
+Step 11: Start Autopsy
+autopsy
+
+Step 12: Open browser and go to
+http://localhost:9999/autopsy
+
+AUTOPSY ANALYSIS:
+
+Step 13: Create New Case
+- Click "Create New Case"
+- Enter Case Name: CyberLab
+- Enter Description: Disk analysis
+- Click Next
+
+Step 14: Add Host
+- Click "Add Host"
+- Enter Host Name: LocalHost
+- Click Next
+
+Step 15: Add Image
+- Select "Disk Image or VM File"
+- Choose file: /home/kali/disk_image.dd
+- Click Next and Finish
+
+Step 16: Analyse Data
+- Wait for processing
+- Open File System
+
+Step 17: View Evidence
+- Open evidence.txt
+- Open docs/file1.txt
+
+OBSERVATIONS:
+- Disk image created successfully
+- MD5 hash generated
+- Files recovered from disk image
+- File system structure analysed
+
+RESULT:
+A forensic disk image was successfully created using dc3dd and analysed using Autopsy. The contents of the disk image were examined successfully.
+
+PRECAUTIONS:
+- Ensure sufficient disk space
+- Use sudo for privileged commands
+- Use small disk size for lab
+- Properly unmount disk before imaging
+___________________________________________________________________________________________________
+
+EXPERIMENT 2: Analysing Android App Permissions and Mobile Traffic
+
+Step 1: Create Android Virtual Device
+Install Android Studio
+Open AVD Manager
+Create Virtual Device
+
+Step 2: Select Device
+Choose Pixel 2 or Pixel 9
+
+Step 3: Start AVD
+cd C:\Users\Admin\AppData\Local\Android\Sdk\emulator
+emulator -list-avds
+emulator -avd Pixel_9 -http-proxy http://10.0.2.2:8080
+
+Step 4: Setup Proxy
+Settings -> Network and Internet -> Internet -> Select WiFi
+Edit -> Advanced Options
+Proxy -> Manual
+Hostname -> 10.0.2.2
+Port -> 8080
+Save
+
+If not working:
+cd C:\Users\Admin\AppData\Local\Android\Sdk\platform-tools
+adb devices
+adb shell settings put global http_proxy 10.0.2.2:8080
+adb shell settings get global http_proxy
+
+Step 5: Configure Burp Suite
+Open Burp Suite
+Go Proxy -> Options
+Edit Proxy Listener
+Select All Interfaces
+Port 8080
+OK
+Turn Intercept ON
+
+Step 6: Test HTTP
+Open Chrome in emulator
+Visit example.com
+Check HTTP History in Burp Suite
+
+Step 7: Export CA Certificate
+Go Proxy -> Options
+Import/Export CA Certificate
+Export as DER format
+Save as burpcer.der
+
+Step 8: Send Certificate to AVD
+adb push C:\Users\Admin\Downloads\burpcer.der /sdcard/Download/
+
+Install Certificate:
+Settings -> Security & Privacy -> Encryption & Credentials
+Install Certificate -> CA Certificate
+
+Step 9: Verify HTTPS
+Open browser in emulator
+Visit https://example.com
+Check Proxy -> HTTP History in Burp Suite
+
+Result:
+Traffic intercepted successfully
+
+Precautions:
+Ensure port 8080 configured
+Ensure emulator running
+Install CA certificate properly
+
+__________________________________________________________________________
+PRIVACY AUDIT OF APPS AND WEBSITES
+
+1.Open Kali Linux.
+2.Open Terminal.
+
+3.Type:
+sudo apt update
+4.Press Enter and wait.
+5.Type:
+sudo apt install nodejs npm -y
+6.Wait until installation completes.
+
+7.Type:
+sudo npm install -g nativefier
+8.Wait for installation.
+
+9.Type:
+nativefier https://web.whatsapp.com
+10.Wait until folder is created.
+
+11.Type:
+ls
+12.Find folder name:
+WhatsAppWeb-linux-x64
+
+13.Type:
+cd WhatsAppWeb-linux-x64
+14.Type:
+./WhatsAppWeb
+15.WhatsApp window opens.
+
+16.On your phone:
+Open WhatsApp → Linked Devices → Link Device
+17.Scan QR code on screen.
+18.Login complete.
+
+19.Open browser (Firefox in Kali).
+20.Go to:
+https://reports.exodus-privacy.eu.org
+21.In search bar type:
+WhatsApp
+22.Open result and observe trackers.
+
+23.Open Wireshark.
+24.Select interface:
+eth0 or wlan0
+25.Click Start Capture.
+
+26.Go back to WhatsApp.
+27.Perform actions:
+Send messages
+Send images
+Open chats
+
+28.Go back to Wireshark.
+29.Apply filter:
+tls
+30.Apply filter:
+dns
+
+31.Open browser.
+32.Go to:
+https://www.facebook.com
+33.Login using test account.
+
+34.Open Burp Suite.
+35.Go to:
+Proxy → Options → Proxy Listeners
+36.Edit listener → set:
+IP: 127.0.0.1
+Port: 8080
+37.Click OK.
+
+38.Open browser settings.
+39.Go to Network settings.
+40.Set Manual Proxy:
+IP: 127.0.0.1
+Port: 8080
+
+41.Go to Burp Suite.
+42.Click:
+Intercept tab
+43.Turn Intercept ON.
+
+44.Go to browser.
+45.Reload Facebook page.
+
+46.Check Burp Suite:
+HTTP history
+47.Observe:
+Cookies
+Session IDs
+Headers
+
+48.In browser press:
+F12
+49.Go to:
+Network tab
+50.Reload page.
+51.Observe:
+Ads
+Analytics scripts
+Third-party requests
+
+52.Open browser.
+53.Go to:
+https://haveibeenpwned.com
+54.Enter email.
+55.Check breach status.
